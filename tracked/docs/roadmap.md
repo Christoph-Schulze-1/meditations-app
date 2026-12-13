@@ -20,6 +20,7 @@
 - Ort: GitHub Pages.
 
 ## Geprüft
+- v6 (13.12.2026): Hinweistext und „Stopp“ heller (#7d868e, Kontrast 5,7:1 auf Schwarz, vorher etwa 2,6:1 und 1,9:1). Christoph 13.12.2026: „Ton ist gut, Schrift heller“.
 - v5 (13.12.2026) mit node gemessen: Töne bei Minute 0 / 20 / 23 (ohne Atmen), 0 / 2 / 22 / 25 (2 Min), 0 / 5 / 25 / 28 (5 Min). Keine Erinnerungstöne mehr.
 - 26.11.2026 (Fassung v1): Zeitpunkte der Töne in allen 3 Varianten gemessen (Stillephasen mit ffmpeg): stimmen.
 - Pegel: Start -8 dB, Erinnerung -22 dB (bis v2: -19,5 dB), Ende -9 dB.
