@@ -59,21 +59,14 @@
 const SR = 16000;              // Abtastrate der Audiodatei (Hz)
 const LEAD_IN = 3;             // Sekunden Stille vor dem ersten Ton
 const MEDITATION_MIN = 20;
-const REMINDERS_MIN = [5, 10, 15];
-const JITTER_S = 60;           // Erinnerung bis zu 60 s früher oder später
 const REST_MIN = 3;            // Entspannen nach der Meditation
-const MED_END_STRIKES = 2;     // Töne am Ende der Meditation
-const REST_END_STRIKES = 3;    // Töne am Ende des Entspannens
-const END_GAP_S = 4;           // Abstand der Schlusstöne
 const TAIL_S = 6;              // Nachklang nach dem letzten Ton
 
 const VOL_START = 0.45;
-const VOL_REMINDER = 0.09;     // sehr leise
-const VOL_END = [0.40, 0.36, 0.32];
+const VOL_END = 0.40;
 
 // Kurze Klangschale: unharmonische Teiltöne, schnelles Ausklingen.
-const F0 = 520;
-const F0_REMINDER = 260;      // Erinnerung: tiefere Schale (eine Oktave unter F0)
+const F0 = 260;               // tiefe Schale (früherer Erinnerungston)
 const PARTIALS = [            // [Verhältnis, Lautstärke, Abklingzeit in s]
   [1.00, 1.00, 0.90],
   [2.71, 0.45, 0.55],
@@ -105,17 +98,15 @@ function addStrike(buf, startS, vol, f0 = F0) {
 function buildSession(breathMin) {
   const breathS = breathMin * 60;
   const medStart = LEAD_IN + breathS;
-  const reminders = REMINDERS_MIN.map(m => medStart + m * 60 + (Math.random() * 2 - 1) * JITTER_S);
   const endS = medStart + MEDITATION_MIN * 60;
   const restEndS = endS + REST_MIN * 60;
-  const totalS = restEndS + (REST_END_STRIKES - 1) * END_GAP_S + TAIL_S;
+  const totalS = restEndS + TAIL_S;
 
   const samples = new Int16Array(Math.ceil(totalS * SR));
   if (breathMin > 0) addStrike(samples, LEAD_IN, VOL_START); // Start Atmen
   addStrike(samples, medStart, VOL_START);                    // Ende Atmen = Start Meditation
-  reminders.forEach(r => addStrike(samples, r, VOL_REMINDER, F0_REMINDER));
-  for (let k = 0; k < MED_END_STRIKES; k++) addStrike(samples, endS + k * END_GAP_S, VOL_END[k]);          // Ende Meditation
-  for (let k = 0; k < REST_END_STRIKES; k++) addStrike(samples, restEndS + k * END_GAP_S, VOL_END[k]);     // Ende Entspannen
+  addStrike(samples, endS, VOL_END);                          // Ende Meditation
+  addStrike(samples, restEndS, VOL_END);                      // Ende Entspannen
 
   return { blob: wavBlob(samples), medStart, endS, restEndS, totalS };
 }

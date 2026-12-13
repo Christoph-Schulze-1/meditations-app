@@ -7,8 +7,8 @@
 
 ## Ziel
 - Optional 2 oder 5 Minuten Atmen (nur Ton am Anfang und Ende), dann 20 Minuten Meditation.
-- Um Minute 5, 10 und 15 ein sehr leiser, kurzer Klangschalen-Ton (je bis 1 Minute zufällig versetzt), damit Christoph zurückkommt, wenn er in Gedanken ist.
-- Ende der Meditation: 2 kurze Klangschalen-Töne. Danach 3 Minuten Entspannen, am Ende 3 Töne (Christoph 27.11.2026, seit v4).
+- Seit v5 (Christoph 13.12.2026: „Mitteltöne heraus“) keine Erinnerungstöne mehr.
+- Je EIN tiefer Ton (260 Hz, früherer Erinnerungsklang): Anfang, Ende der Meditation, Ende der 3 Minuten Entspannen. Mit Atmen zusätzlich einer am Start des Atmens.
 
 ## Entscheidungen (Grilling 26.11.2026)
 - Web-App statt echter iPhone-App: läuft dauerhaft ohne Entwicklerkonto und ohne Neu-Aufspielen.
@@ -20,6 +20,7 @@
 - Ort: GitHub Pages.
 
 ## Geprüft
+- v5 (13.12.2026) mit node gemessen: Töne bei Minute 0 / 20 / 23 (ohne Atmen), 0 / 2 / 22 / 25 (2 Min), 0 / 5 / 25 / 28 (5 Min). Keine Erinnerungstöne mehr.
 - 26.11.2026 (Fassung v1): Zeitpunkte der Töne in allen 3 Varianten gemessen (Stillephasen mit ffmpeg): stimmen.
 - Pegel: Start -8 dB, Erinnerung -22 dB (bis v2: -19,5 dB), Ende -9 dB.
 - Erinnerung seit v3 tiefer: Grundton 347 Hz statt 520 Hz (Christoph 26.11.2026: „etwas leiser, tiefere Klangschale“). Seit v4 noch tiefer: 260 Hz, eine Oktave unter dem Startton (Christoph 27.11.2026: „deutlich tiefer“). Start- und Schlusston bleiben bei 520 Hz. Im Browser gemessen.
@@ -30,7 +31,7 @@
 ## Offen
 - [ ] Test auf dem iPhone: läuft der Ton bei gesperrtem Bildschirm aus der Startbildschirm-App weiter? Plan B: Bildschirm bleibt schwarz an (Wake Lock).
 - [ ] Akku/Wärme: am iPhone unter Einstellungen > Batterie nachsehen, wie viel Prozent die App (oder Safari) nach einem Durchgang zeigt und ob „Bildschirm an“ oder „Hintergrund“ dabeisteht. Erst danach etwas umbauen.
-- [ ] Neue Erinnerungstöne (v4, 260 Hz, -22 dB) auf dem iPhone anhören: noch hörbar über den Lautsprecher?
+- [ ] v5 am iPhone anhören: sind die tiefen Töne (260 Hz, Pegel wie früher Start/Ende) gut hörbar?
 - [ ] Timer-Schrift-Helligkeit (26.11. heller gemacht) auf dem iPhone bestätigen.
 
 ## Hinweis
