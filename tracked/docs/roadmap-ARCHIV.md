@@ -36,3 +36,10 @@ Als Nächstes / offen:
 Prüfer: Tonzeitpunkte und Pegel mit ffmpeg/Python gemessen (stimmen); Seite und alle Dateien HTTP 200. Knöpfe und Sperrbildschirm: ungeprüft.
 Hinweis: Repo öffentlich (GitHub Free), nichts Privates hineinschreiben.
 ```
+
+## Session 3, 13.12.2026
+- Christoph: „Mitteltöne heraus, die Art der Mitteltöne für Anfangs- und Endtöne“. Umgesetzt in v5: Erinnerungstöne (Minute 5/10/15) entfernt. F0 jetzt 260 Hz für alle Töne. Je EIN Ton am Anfang, am Ende der Meditation und am Ende der 3 Minuten Entspannen (vorher 2 und 3 Töne). Mit Atmen bleibt der Ton am Start des Atmens. Lautstärke NICHT übernommen (Erinnerung war 0,09, zu leise für Start/Ende): Start 0,45, Ende 0,40.
+- Gemessen mit node (buildSession, Einsätze über Pegel): ohne Atmen Minute 0/20/23, 2 Min 0/2/22/25, 5 Min 0/5/25/28. Christoph am iPhone: „Ton ist gut“.
+- Design-Prüfer meldete wenig Kontrast bei Hinweistext (#4b535a, etwa 2,6:1) und „Stopp“ (#3a4148, etwa 1,9:1). Christoph: „Schrift heller“. v6: beide #7d868e (5,7:1 auf Schwarz), Stopp-Rand #2a3138.
+- v5 und v6 gepusht, live per curl geprüft (sw.js v6).
+- Frage „wie teilen?“: Link schicken, in Safari Teilen > Zum Home-Bildschirm. Link enthält Christophs GitHub-Namen; App läuft lokal, keine Daten zwischen Nutzern.
